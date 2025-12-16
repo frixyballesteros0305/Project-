@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEARN PROGRAMMING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #87CEEB;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+
+        /* Animated hallway background */
+        #scene-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+
+        .tree {
+            position: absolute;
+            bottom: 0;
+            width: 60px;
+            height: 200px;
+        }
+
+        .tree-top {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: #2E8B57;
+            border-radius: 50%;
+            top: -60px;
+            left: -30px;
+        }
+
+        .tree-trunk {
+            position: absolute;
+            width: 20px;
+            height: 100px;
+            background: #8B4513;
+            bottom: 0;
+            left: 20px;
+        }
+
+        .bird {
+            position: absolute;
+            width: 30px;
+            height: 15px;
+            background: #333;
+            border-radius: 50% 0 0 50%;
+            transform: rotate(15deg);
+        }
+
+        .bird::before {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #333;
+            border-radius: 50%;
+            top: -5px;
+            right: -5px;
+        }
+
+        .bird::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 8px;
+            background: #333;
+            border-radius: 50%;
+            top: 5px;
+            right: -15px;
+            transform: rotate(-15deg);
+        }
+
+        .sun {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: #FFD700;
+            border-radius: 50%;
+            top: 50px;
+            right: 100px;
+            box-shadow: 0 0 40px #FFA500;
+        }
+
+        .hallway {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: #D2B48C;
+            border-top: 5px solid #8B4513;
+        }
+
+        .hallway::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(to right, #8B4513 0%, transparent 50%, #8B4513 100%);
+            background-size: 40px 20px;
+        }
+
+        .character {
+            position: absolute;
+            bottom: 100px;
+            width: 70px;
+            height: 120px;
+            z-index: 10;
+        }
+
+        .girl {
+            position: absolute;
+            bottom: 0;
+            width: 40px;
+            height: 90px;
+            background: #FF69B4;
+            border-radius: 20px 20px 0 0;
+            left: 15px;
+        }
+
+        .girl-head {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #FFB6C1;
+            border-radius: 50%;
+            top: -35px;
+            left: 0;
+        }
+
+        .girl-hair {
+            position: absolute;
+            width: 50px;
+            height: 45px;
+            background: #8B4513;
+            border-radius: 25px 25px 0 0;
+            top: -45px;
+            left: -5px;
+        }
+
+        .girl-arm {
+            position: absolute;
+            width: 15px;
+            height: 40px;
+            background: #FFB6C1;
+            top: 20px;
+            border-radius: 10px;
+        }
+
+        .girl-arm.left {
+            left: -10px;
+            transform: rotate(-20deg);
+        }
+
+        .girl-arm.right {
+            right: -10px;
+            transform: rotate(20deg);
+        }
+
+        .dog {
+            position: absolute;
+            bottom: 0;
+            width: 50px;
+            height: 40px;
+            background: #8B4513;
+            border-radius: 15px 15px 5px 5px;
+            right: -20px;
+        }
+
+        .dog-head {
+            position: absolute;
+            width: 30px;
+            height: 25px;
+            background: #A0522D;
+            border-radius: 15px 15px 0 0;
+            top: -15px;
+            right: 5px;
+        }
+
+        .dog-ear {
+            position: absolute;
+            width: 15px;
+            height: 20px;
+            background: #A0522D;
+            border-radius: 50%;
+            top: -20px;
+            right: 10px;
+        }
+
+        .dog-tail {
+            position: absolute;
+            width: 20px;
+            height: 10px;
+            background: #8B4513;
+            border-radius: 0 10px 10px 0;
+            top: 20px;
+            left: -15px;
+            transform: rotate(-30deg);
+        }
+
+        .dog-leg {
+            position: absolute;
+            width: 10px;
+            height: 25px;
+            background: #654321;
+            bottom: -25px;
+            border-radius: 5px;
+        }
+
+        .dog-leg.front {
+            left: 10px;
+        }
+
+        .dog-leg.back {
+            right: 10px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: rgba(139, 69, 19, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #ff69b4;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 10px #ff69b4;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff69b4;
+            text-shadow: 0 0 12px #ff69b4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            color: #333;
+        }
+
+        section {
+            padding: 4rem 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #home {
+            min-height: 100vh;
+            justify-content: flex-start;
+            padding-top: 8rem;
+        }
+
+        h1, h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #8B4513;
+            text-shadow: 0 0 15px #ff69b4;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ff69b4;
+            color: black;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 15px #ff69b4;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #ff69b4;
+            background-color: white;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 2px solid #ff69b4;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+            transition: transform 0.3s ease;
+            color: #333;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 2px solid #ff69b4;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            color: #8B4513;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: #333;
+        }
+
+        .social-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            border: 2px solid #ff69b4;
+            color: #333;
+        }
+
+        .social-icon {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #ff69b4;
+            background: white;
+        }
+
+        .social-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .social-text {
+            color: #ff69b4;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        .social-subtext {
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        /* Projects grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+            }
+
+            .nav-links li {
+                margin: 0 0.5rem;
+            }
+
+            h1, h2 {
+                font-size: 2.2rem;
+            }
+
+            .card {
+                width: 95%;
+                padding: 1.5rem;
+            }
+
+            .card img {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Hallway Scene -->
+    <div id="scene-container">
+        <div class="sun"></div>
+        
+        <!-- Clouds -->
+        <div class="cloud" style="top: 100px; left: 20%; width: 100px; height: 40px;"></div>
+        <div class="cloud" style="top: 150px; left: 40%; width: 120px; height: 50px;"></div>
+        <div class="cloud" style="top: 80px; left: 70%; width: 80px; height: 30px;"></div>
+        <div class="cloud" style="top: 180px; left: 85%; width: 90px; height: 35px;"></div>
+        
+        <!-- Trees -->
+        <div class="tree" style="left: 10%;">
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+        </div>
+        <div class="tree" style="left: 25%;">
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+        </div>
+        <div class="tree" style="left: 40%;">
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+        </div>
+        <div class="tree" style="left: 60%;">
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+        </div>
+        <div class="tree" style="left: 75%;">
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+        </div>
+        <div class="tree" style="left: 90%;">
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+        </div>
+        
+        <!-- Birds -->
+        <div class="bird" style="top: 200px; left: 15%;"></div>
+        <div class="bird" style="top: 250px; left: 35%;"></div>
+        <div class="bird" style="top: 300px; left: 55%;"></div>
+        <div class="bird" style="top: 180px; left: 75%;"></div>
+        <div class="bird" style="top: 220px; left: 85%;"></div>
+        
+        <!-- Hallway -->
+        <div class="hallway"></div>
+        
+        <!-- Characters -->
+        <div class="character" id="walking-character">
+            <div class="girl">
+                <div class="girl-head">
+                    <div class="girl-hair"></div>
+                </div>
+                <div class="girl-arm left"></div>
+                <div class="girl-arm right"></div>
+            </div>
+            <div class="dog">
+                <div class="dog-head">
+                    <div class="dog-ear"></div>
+                </div>
+                <div class="dog-tail"></div>
+                <div class="dog-leg front"></div>
+                <div class="dog-leg back"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">LEARN PROGRAMMING</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="container">
+            <h1>LEARN PROGRAMMING</h1>
+            <p>Smart and modern platform for your needs</p>
+            <a href="#about" class="btn">Click Me</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <p>A platform created to inspire, educate, and connect individuals passionate about coding and technology. We design a space where programmers of all levels can explore programming concepts, share ideas, and develop practical skills through learning resources and collaborative projects. Our goal is to support continuous growth, innovation, and problem-solving in the world of software development.</p>
+
+            <div class="projects-grid" style="margin-top: 2rem;">
+                <div class="card">
+                    <img src="shine.jpg" alt="Shiene Lee Alameda">
+                    <h3>Shiene Lee Alameda</h3>
+                    <p>Lead Developer</p>
+                </div>
+                <div class="card">
+                    <img src="cas1.jpg" alt="Frixy Caspe">
+                    <h3>Frixy Caspe</h3>
+                    <p>UI/UX Designer</p>
+                </div>
+                <div class="card">
+                    <img src="tin.jpg" alt="Christine Pama">
+                    <h3>Christine Pama</h3>
+                    <p>Backend Engineer</p>
+                </div>
+                <div class="card">
+                    <img src="ange.jpg" alt="Angelica Inecial">
+                    <h3>Angelica Inecial</h3>
+                    <p>Project Manager</p>
+                </div>
+            </div>
+
+            <!-- Add quote here -->
+            <div style="margin-top: 2.5rem; padding: 1.5rem; background: rgba(255, 255, 255, 0.9); border-radius: 12px; border-left: 3px solid #ff69b4; max-width: 700px; color: #333;">
+                <p style="font-style: italic; font-size: 1.1rem; color: #555; text-align: center;">
+                    “learn more .<br>
+                    learn, learn,learn”
+                </p>
+                <p style="text-align: right; margin-top: 0.8rem; color: #ff69b4; font-weight: bold;">
+                    — PROGRAMMERS
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2>Services</h2>
+            <div class="card">
+                <img src="1.jpeg" alt="Custom Web & App Development">
+                <h3>Custom Web & App Development</h3>
+                <p>🚀 We build fast, responsive, and visually stunning websites and applications that work seamlessly on any device.</p>
+            </div>
+            <div class="card">
+                <img src="2.jpeg" alt="System Design & Optimization">
+                <h3>System Design & Optimization</h3>
+                <p>🛠 We plan powerful, secure, and scalable systems built for performance and growth.</p>
+            </div>
+            <div class="card">
+                <img src="3.jpeg" alt="Data & Database Mastery">
+                <h3>Data & Database Mastery</h3>
+                <p>🗄 Your data matters — we design, manage, and secure databases you can trust.</p>
+            </div>
+            <div class="card">
+                <img src="5.jpeg" alt="Project Collaboration & Tech Consulting">
+                <h3>Project Collaboration & Tech Consulting</h3>
+                <p>🤝 Need guidance? We offer expert consulting and team collaboration for your tech vision.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog">
+        <div class="container">
+            <h2>Latest from Our Blog</h2>
+            <p>Insights, tips, and stories from our journey in programming and tech.</p>
+
+            <div class="projects-grid" style="margin-top: 2rem;">
+                <!-- Blog Post 1 -->
+                <div class="card">
+                    <img src="lala.jpeg" alt="Getting Started with JavaScript">
+                    <h3>Getting Started with JavaScript</h3>
+                    <p>JavaScript runs in your browser and makes websites interactive. Here’s your first taste:</p>
+                    <pre style="background:#001a00; color:#4dff4d; padding:1rem; border-radius:8px; font-size:0.9rem; text-align:left; margin:1rem 0; overflow-x:auto;">
+console.log("Hello, coder! 🖥️");
+let name = "You";
+alert("Welcome, " + name + "!");
+                    </pre>
+                    <p style="font-size:0.95rem; color:#bbb;">Try opening DevTools (F12) → Console to run this!</p>
+                    <a href="javascript-basics.html" class="btn" style="background-color: #ff69b4; color: black; margin-top: 1rem; display: inline-block;">Read Full Guide</a>
+                </div>
+
+                <!-- Blog Post 2 -->
+                <div class="card">
+                    <img src="lolo.jpeg" alt="5 Git Tips Every Developer Should Know">
+                    <h3>5 Git Tips Every Developer Should Know</h3>
+                    <p>Save time and avoid panic with these essential Git commands:</p>
+                    <pre style="background:#001a00; color:#4dff4d; padding:1rem; border-radius:8px; font-size:0.9rem; text-align:left; margin:1rem 0; overflow-x:auto;">
+# 1. Undo last commit (keep changes)
+git reset --soft HEAD~1
+
+# 2. Discard unstaged changes
+git checkout -- .
+
+# 3. Create & switch to new branch
+git checkout -b new-feature
+
+# 4. See who changed a line (blame)
+git blame filename.js
+
+# 5. Stash work temporarily
+git stash → git stash pop
+                    </pre>
+                    <p style="font-size:0.95rem; color:#bbb;">Pro tip: Always commit small & often!</p>
+                    <a href="git-tips.html" class="btn" style="background-color: #ff69b4; color: black; margin-top: 1rem; display: inline-block;">Read Full Guide</a>
+                </div>
+
+                <!-- Blog Post 3 -->
+                <div class="card">
+                    <img src="lele.jpeg" alt="The Art of Responsive Web Design">
+                    <h3>The Art of Responsive Web Design</h3>
+                    <p>Make your site adapt to any screen with modern CSS:</p>
+                    <pre style="background:#001a00; color:#4dff4d; padding:1rem; border-radius:8px; font-size:0.9rem; text-align:left; margin:1rem 0; overflow-x:auto;">
+/* Mobile-first responsive layout */
+.container {
+  width: 100%;
+  padding: 1rem;
+}
+
+@media (min-width: 768px) {
+  .container { width: 750px; }
+}
+
+@media (min-width: 1024px) {
+  .container { width: 1000px; }
+}
+                    </pre>
+                    <p style="font-size:0.95rem; color:#bbb;">Start mobile-first, then scale up!</p>
+                    <a href="responsive-design.html" class="btn" style="background-color: #ff69b4; color: black; margin-top: 1rem; display: inline-block;">Read Full Guide</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Connect With Us</h2>
+            <p>Follow our journey, ask questions, and join our growing community of learners!</p>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/frixyballesteros" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+                <div class="social-card">
+                    <div class="social-icon">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook">
+                    </div>
+                    <div class="social-text">Facebook</div>
+                    <div class="social-subtext">Follow for updates & tips</div>
+                </div>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@FrixyBallesteros" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+                <div class="social-card">
+                    <div class="social-icon">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube">
+                    </div>
+                    <div class="social-text">YouTube</div>
+                    <div class="social-subtext">Tutorials & coding sessions</div>
+                </div>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/FrixyBallesteros" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+                <div class="social-card">
+                    <div class="social-icon">
+                        <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub">
+                    </div>
+                    <div class="social-text">GitHub</div>
+                    <div class="social-subtext">Open-source projects</div>
+                </div>
+            </a>
+        </div>
+    </section>           
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 1.5rem; background: rgba(0, 20, 0, 0.9); color: #ddd; font-size: 0.95rem; border-top: 2px solid #ff69b4;">
+        &copy; 2025 The Programmers. All Rights Reserved.
+    </footer>
+
+        <!-- Animation Script -->
+    <script>
+        // Animate walking character
+        const character = document.getElementById('walking-character');
+        let position = 0;
+        let direction = 1;
+        const containerWidth = document.getElementById('scene-container').offsetWidth;
+        const characterWidth = character.offsetWidth;
+        const maxPosition = containerWidth - characterWidth;
+        
+        function animateCharacter() {
+            position += 2 * direction;
+            
+            if (position > maxPosition || position < 0) {
+                direction *= -1;
+                // Flip character when changing direction
+                character.style.transform = direction === 1 ? 'scaleX(1)' : 'scaleX(-1)';
+            }
+            
+            character.style.left = position + 'px';
+            requestAnimationFrame(animateCharacter);
+        }
+        
+        // Animate birds
+        const birds = document.querySelectorAll('.bird');
+        birds.forEach(bird => {
+            const speed = 1 + Math.random() * 3;
+            const startY = parseInt(bird.style.top);
+            const startX = parseInt(bird.style.left);
+            let birdPosition = 0;
+            
+            function animateBird() {
+                birdPosition += speed;
+                const newX = startX + Math.sin(birdPosition/20) * 50;
+                const newY = startY + Math.sin(birdPosition/10) * 20;
+                bird.style.left = newX + 'px';
+                bird.style.top = newY + 'px';
+                requestAnimationFrame(animateBird);
+            }
+            
+            animateBird();
+        });
+        
+        // Animate clouds
+        const clouds = document.querySelectorAll('.cloud');
+        clouds.forEach(cloud => {
+            const speed = 0.2 + Math.random() * 0.5;
+            let cloudPosition = 0;
+            const startY = parseInt(cloud.style.top);
+            
+            function animateCloud() {
+                cloudPosition += speed;
+                const newX = (cloudPosition * 10) % (window.innerWidth + 200) - 100;
+                cloud.style.left = newX + 'px';
+                requestAnimationFrame(animateCloud);
+            }
+            
+            animateCloud();
+        });
+        
+        // Start character animation
+        animateCharacter();
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            const newMaxPosition = document.getElementById('scene-container').offsetWidth - characterWidth;
+            if (position > newMaxPosition) {
+                position = newMaxPosition;
+            }
+        });
+        
+    </script>
+</body>
+</html>
